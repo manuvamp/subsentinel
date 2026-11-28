@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1600px; height: 1000px; background: #0b0f14; font-family: "Segoe UI", Arial, sans-serif; color: #e8eef2; padding: 60px; }
+  h1 { font-size: 40px; margin-bottom: 8px; }
+  h1 span { color: #7ef0c2; }
+  .sub { color: #8b98a5; font-size: 22px; margin-bottom: 50px; }
+  .row { display: flex; align-items: stretch; gap: 24px; }
+  .box { background: #0e141b; border: 1.5px solid #223040; border-radius: 14px; padding: 28px 30px; flex: 1; }
+  .box h2 { font-size: 26px; margin-bottom: 16px; color: #7ef0c2; }
+  .box ul { list-style: none; }
+  .box li { font-size: 21px; line-height: 1.9; color: #c6d2dc; }
+  .box li b { color: #e8eef2; }
+  .arrow { align-self: center; font-size: 40px; color: #7ef0c2; }
+  .agent { border-color: #2b6f57; box-shadow: 0 0 40px rgba(126, 240, 194, 0.15); }
+  .tools { margin-top: 18px; border-top: 1px dashed #223040; padding-top: 16px; }
+  .tool { display: inline-block; background: rgba(126, 240, 194, 0.08); border: 1px solid #2b6f57; border-radius: 8px; padding: 6px 12px; margin: 4px 4px 0 0; font-size: 17px; color: #7ef0c2; font-family: Consolas, monospace; }
+  .state { margin-top: 18px; border-top: 1px dashed #223040; padding-top: 16px; font-family: Consolas, monospace; font-size: 18px; color: #8b98a5; line-height: 1.8; }
+  .loop { margin-top: 34px; text-align: center; color: #8b98a5; font-size: 22px; }
+  .loop b { color: #ffd166; }
+</style>
+</head>
+<body>
+  <h1>SubSentinel <span>architecture</span></h1>
+  <div class="sub">Everyday agent built on the Strands Agents SDK — one audit run, end to end</div>
+
+  <div class="row">
+    <div class="box">
+      <h2>Mailbox source</h2>
+      <ul>
+        <li><b>Seeded demo inbox</b> (JSON)</li>
+        <li>IMAP / Gmail API adapter</li>
+        <li>Receipts · renewals · price-change notices</li>
+      </ul>
+    </div>
+    <div class="arrow">→</div>
+    <div class="box agent">
+      <h2>Strands Agent</h2>
+      <ul>
+        <li><b>OpenAI-compatible model layer</b></li>
+        <li>Autonomous tool-use loop</li>
+        <li>System prompt: audit &amp; draft policy</li>
+      </ul>
+      <div class="tools">
+        <span class="tool">read_inbox</span><span class="tool">recall_subscriptions</span><span class="tool">compare_with_memory</span><span class="tool">save_email_draft</span><span class="tool">remember_subscriptions</span><span class="tool">save_audit_report</span>
+      </div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="box">
+      <h2>Persistent state</h2>
+      <div class="state">
+        subscriptions.json<br>
+        drafted_emails.json<br>
+        last_audit.json
+      </div>
+    </div>
+  </div>
+
+  <div class="loop">Run 1 <b>learns</b> the user's subscriptions → Run 2 <b>enforces</b>: price hikes, expiring trials, cancellations → drafts ready to send</div>
+</body>
+</html>
